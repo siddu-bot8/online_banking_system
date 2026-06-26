@@ -5,13 +5,12 @@ from config import get_db_connection
 app = Flask(__name__)
 app.secret_key = "your_secret_key"  # change this to a secure random string
 
-# --- ROUTES ---
 
 @app.route('/')
 def home():
     return render_template('login.html')
 
-# Signup route
+
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
     if request.method == 'POST':
@@ -38,7 +37,7 @@ def signup():
         return redirect(url_for('home'))  # back to login after signup
     return render_template('signup.html')
 
-# Login route
+
 @app.route('/login', methods=['POST'])
 def login():
     email = request.form['email']
@@ -56,7 +55,6 @@ def login():
         return redirect(url_for('dashboard'))
     return "Invalid credentials"
 
-# Dashboard route
 @app.route('/dashboard')
 def dashboard():
     if 'user_id' not in session:
@@ -76,7 +74,6 @@ def transfer_page():
         return redirect('/')
     return render_template('transfer.html')
 
-# Transfer action
 @app.route('/transfer', methods=['POST'])
 def transfer_action():
     if 'user_id' not in session:
@@ -102,7 +99,7 @@ def transfer_action():
         db.close()
     return redirect(url_for('transactions'))
 
-# Transaction history
+
 @app.route('/transactions')
 def transactions():
     if 'user_id' not in session:
@@ -115,7 +112,7 @@ def transactions():
     db.close()
     return render_template('transactions.html', transactions=transactions)
 
-# Logout
+
 @app.route('/logout')
 def logout():
     session.clear()
