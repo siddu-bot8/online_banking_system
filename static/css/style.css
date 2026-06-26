@@ -1,0 +1,76 @@
+/* General page styling */
+body {
+  background-color: #f8f9fa;
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #007bff;
+}
+.navbar-brand {
+  color: #fff !important;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+.navbar-brand img {
+  margin-right: 10px;
+}
+
+/* Headings */
+h2, h3 {
+  color: #007bff;
+  margin-bottom: 20px;
+}
+
+/* Tables */
+.table th {
+  background-color: #007bff;
+  color: #fff;
+}
+.table td {
+  vertical-align: middle;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-success {
+  border: none;
+  transition: background-color 0.3s ease;
+}
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+.btn-success:hover {
+  background-color: #218838;
+}
+
+/* Forms */
+form label {
+  font-weight: 500;
+}
+form input {
+  border-radius: 5px;
+}
+
+/* Login & Signup container */
+.container {
+  max-width: 600px;
+}
+.container form {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Footer */
+footer {
+  background-color: #007bff;
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  margin-top: 40px;
+}

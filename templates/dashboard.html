@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h2>Your Accounts</h2>
+  <table class="table table-bordered">
+    <tr><th>Account Number</th><th>Balance</th></tr>
+    {% for acc in accounts %}
+      <tr><td>{{ acc.account_number }}</td><td>{{ acc.balance }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h3>Transfer Funds</h3>
+  <form method="POST" action="/transfer">
+    <input type="text" name="from_acc" placeholder="From Account ID" class="form-control mb-2">
+    <input type="text" name="to_acc" placeholder="To Account ID" class="form-control mb-2">
+    <input type="number" step="0.01" name="amount" placeholder="Amount" class="form-control mb-2">
+    <button type="submit" class="btn btn-success">Transfer</button>
+  </form>
+</div>
+{% endblock %}
